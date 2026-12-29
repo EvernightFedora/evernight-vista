@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista 45.0 アップデートログ</title>
+  <meta name="description" content="Evernight Vista 45.0 正式リリース：Anaconda WebUI インストーラー、Miryu アプリスイート、すりガラス外観など多数の更新。" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="https://gh-proxy.org/https://github.com/EvernightFedora/evernight-vista/blob/main/system-logo-white.png" />
+  <link rel="stylesheet" href="assets/site.css?v=10" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="https://gh-proxy.org/https://github.com/EvernightFedora/evernight-vista/blob/main/system-logo-white.png" alt="Evernight Vista Logo" />
+        <span class="brand-name">Evernight Vista</span>
+        <span class="brand-tag">45.0</span>
+      </a>
+      <div class="header-actions">
+        <a class="pill" href="evernight-vista-45-0-released.html" data-set-lang="zh">中文</a>
+        <a class="pill" href="evernight-vista-45-0-released-en.html" data-set-lang="en">EN</a>
+        <a class="pill is-active" href="evernight-vista-45-0-released-ja.html" data-set-lang="ja">日本語</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="テーマを切り替え" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" /></svg>
+        </button>
+        <a class="pill" href="index.html">← 一覧に戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="release">
+    <div class="wrap">
+      <div class="release-layout">
+
+        <article class="article">
+          <h1>Evernight Vista 45.0 正式リリース！</h1>
+          <p>新しい年、新しい始まり。5か月にわたる開発を経て、ついに正式版が登場しました。今回のアップデートには数多くの見どころがあります。</p>
+
+          <h2>起動とインストール</h2>
+          <p>LiveCDのブートローダーは、多くのコンピューターとの互換性を確保するため、GRUB2のテキストモードを使用します</p>
+          <img class="shot" loading="lazy" src="45.0/image1.webp" alt="GRUB2 テキストモードの起動メニュー" />
+
+          <p>Plymouthのロード画面はKDE Splashのロード画面と統一されました</p>
+          <img class="shot" loading="lazy" src="45.0/image2.webp" alt="ダークテーマのPlymouthロード画面" />
+          <img class="shot" loading="lazy" src="45.0/image3.webp" alt="ライトテーマのPlymouthロード画面" />
+
+          <p>インストーラーは正式にAnaconda WebUIを採用し、初心者でも簡単にインストールできるようになりました。また、dnf5で evernight-vista-anaconda-webui を削除することで、従来のAnaconda GTK UIに戻すこともできます</p>
+          <img class="shot" loading="lazy" src="45.0/image4.webp" alt="Anaconda WebUI インストーラー" />
+
+          <h2>システム外観</h2>
+          <p>システムの外観はすりガラス素材に対応し、他のブラー方式（例：Better Blur DX）も利用できます</p>
+          <img class="shot" loading="lazy" src="45.0/image5.webp" alt="ライトテーマのすりガラス外観" />
+          <img class="shot" loading="lazy" src="45.0/image6.webp" alt="ダークテーマのすりガラス外観" />
+
+          <h2>Miryu アプリスイート</h2>
+          <ul>
+            <li>新しいMiryuアプリランチャー（AppImageインテグレーター）は、AppImageアプリをワンストップで統合できます</li>
+            <li>Miryuアプリセンターでは、RPMとFlatpakを簡単に管理でき、如意玲瓏（Linyaps）へのショートカット入口も提供します</li>
+            <li>Miryuハードウェアマネージャーでは、NVIDIA・Razer・Logitechのドライバーを簡単にインストールでき、コンピューターの基本情報も確認できます</li>
+            <li>MiryuLightシステムモニターはLinux MintのSuperLightをベースにしており、SuperLightよりも軽量です</li>
+            <li>Miryuツールボックスでは、起動メニュー、UEFIエントリー、ハイバネーションなどを設定できます</li>
+            <li>Miryuリポジトリマネージャーでは、Arch Linux、Debian、UbuntuなどのようなグラフィカルなRPMリポジトリの切り替えが可能です</li>
+          </ul>
+          <img class="shot" loading="lazy" src="45.0/image7.webp" alt="Miryuアプリスイートの一覧" />
+
+          <h2>インターフェースの変化と新機能</h2>
+          <p>新しいスクリーンキーボード</p>
+          <img class="shot" loading="lazy" src="45.0/image8.webp" alt="新しいスクリーンキーボード" />
+
+          <p>Plasmaウェルカムセンターに初心者向けガイドページを追加</p>
+          <img class="shot" loading="lazy" src="45.0/image9.webp" alt="Plasmaウェルカムセンターのガイド" />
+
+          <p>新しいPolkit認証ダイアログ</p>
+          <img class="shot" loading="lazy" src="45.0/image10.webp" alt="新しいPolkit認証ダイアログ" />
+
+          <p>天気壁紙をプリインストール</p>
+          <img class="shot" loading="lazy" src="45.0/image11.webp" alt="天気壁紙" />
+
+          <p>KwiターミナルがKonsoleに代わって採用</p>
+          <img class="shot" loading="lazy" src="45.0/image12.webp" alt="Kwiターミナル" />
+
+          <p>ルートディレクトリ全体の削除を防止する機能を追加し、システムの破損や個人ファイルの損失を回避</p>
+          <img class="shot" loading="lazy" src="45.0/image13.webp" alt="ルートディレクトリ削除の防止" />
+
+          <p>新しい如意玲瓏（Linyaps）アプリストア コミュニティ版をプリインストール。支援してくださったDeepinに感謝します（参照：<a href="https://www.deepin.org/zh/linglong-store-v-3-7-0/" target="_blank" rel="noopener">deepin.org/zh/linglong-store-v-3-7-0/</a>）</p>
+          <img class="shot" loading="lazy" src="45.0/image14.webp" alt="如意玲瓏アプリストア コミュニティ版" />
+
+          <p>日本のユーザーは、スタートメニューや検索ボックスに日本の元号または西暦を入力するだけで、対応する元号・西暦に変換できるようになりました</p>
+          <img class="shot" loading="lazy" src="45.0/image15.webp" alt="日本の元号変換" />
+
+          <p>カーネルに致命的なエラーが発生した際、QRコードをスキャンすると分かりやすいWebページにアクセスでき、エラー情報の確認やGitHubでの報告ができます</p>
+          <img class="shot" loading="lazy" src="45.0/image16.webp" alt="カーネルエラーのQRコードページ" />
+
+          <h2>ハードウェア対応</h2>
+          <ul>
+            <li>GXFP5130指紋認証ドライバーに対応</li>
+            <li>MagicBook Pro 14 2025では、ファン監視ドライバー、キーボードバックライトドライバー、Fn（WMI）ドライバーにも対応</li>
+          </ul>
+
+          <h2>その他の更新</h2>
+          <ul>
+            <li>iPhone Duoの折りたたみログイン・ログアウトアニメーションを追加</li>
+            <li>壁紙を全面的にwebp形式に変更し、壁紙全体のサイズを大幅に削減</li>
+            <li>天気予報の設定で、より多くの中国の都市を選択可能に</li>
+            <li>EmojiフォントにFluent Emojiを採用</li>
+            <li>ウィンドウをドラッグするとWindows 11のスナップ提案が表示されるように</li>
+            <li>ウィンドウ切り替え（Alt+Tab）はデフォルトでFlip3Dを使用</li>
+            <li>最小化アニメーションが大幅に改善</li>
+            <li>ポインターが指定したウィンドウに触れると、他のウィンドウが自動的に非表示に</li>
+            <li>システムトレイはドラッグ＆ドロップで自由に並べ替え可能に</li>
+            <li>SCXのグラフィカル管理ツールを追加</li>
+            <li>Polkitのグラフィカルダイアログが、現在のアカウントにパスワードがない場合に操作の確認を求めるよう対応</li>
+            <li>fsearchは初回起動時にhomeフォルダーとmntフォルダーを自動的にインデックス</li>
+            <li>GTK4アプリがPlasma 6のアクセントカラーに追従可能に</li>
+            <li>メモリ（RAM）が枯渇しそうになると、使用量の多い上位3つのプログラムを自動的に一時停止し、一部のプログラムを終了するよう通知</li>
+            <li>KDE Plasmaのバックアップツール「kup」を追加</li>
+            <li>Fedoraアカウント設定を追加し、Fedoraアカウントの二要素認証などパスワード関連の機能を管理可能に</li>
+            <li>Fedora上流に追従し、ソフトウェアリポジトリのファイル位置を /usr/share/dnf5/repos.d に正式に移動</li>
+            <li>マウスカーソルを拡大した際にぼやける問題を修正</li>
+            <li>VMware仮想マシンとホスト間でファイルをドラッグ＆ドロップできない問題を修正</li>
+            <li>KMSCONのフォントが読み込めない問題を修正</li>
+            <li>一部のコンピューターでLiveCD起動時にout of memoryエラーが発生する問題を修正</li>
+            <li>Btrfsヘルパーでsnapperを設定している場合、ルートファイルシステム（root）のSnapper名をrootに設定すると、DNF5はトランザクションの前後に自動でスナップショットを作成します。システム更新後に問題が発生した場合でも、GRUB環境から作成済みのスナップショットで直接起動でき、Miryuの復元通知からスナップショットへのロールバックを選択できます</li>
+            <li>Linuxカーネルを7.4.0に更新</li>
+            <li>KDE Frameworkを6.33.0にアップグレード</li>
+            <li>QTを6.12.1 LTSにアップグレード</li>
+            <li>kio-gdriveを廃止</li>
+            <li>Surface版ISOイメージのビルドを終了</li>
+          </ul>
+
+          <h2>デスクトップ環境の対応</h2>
+          <ul>
+            <li>MiryuDotでNiri Noctailaの設定ファイルをインストールし、Niri Noctailaに対応</li>
+          </ul>
+
+          <h2>WSL版の更新</h2>
+          <ul>
+            <li>ワンクリックで言語を切り替えられるmiryu-langユーティリティを追加</li>
+            <li>ルートディレクトリ全体の削除を防止し、Windows オペレーティングシステムの破損や個人ファイルの損失を回避</li>
+          </ul>
+
+          <h2>既知の問題</h2>
+          <h3>ツールボタンと説明テキストの重なり</h3>
+          <p>KDE Frameworkのバージョンが6.33で、KDEアプリケーションの外観スタイルがDarklyに設定されている場合、ツールボタンと説明テキストが重なります。</p>
+          <img class="shot" loading="lazy" src="45.0/image17.webp" alt="ツールボタンと説明テキストの重なり" />
+          <p>これは既知の問題です。詳しくは<a href="https://github.com/Bali10050/Darkly/issues/438" target="_blank" rel="noopener">Bali10050/Darkly#438</a>をご覧ください。次のdarkly-evernightバージョンで修正される予定です。</p>
+
+          <h2>テクニカルサポート</h2>
+          <p>このバージョンは18か月間のテクニカルサポートを提供します</p>
+
+          <h2>ダウンロードリンク</h2>
+          <ul>
+            <li>グローバル：<a href="https://sourceforge.net/projects/evernight-vista/files/latest/download" target="_blank" rel="noopener">Evernight Vistaプロジェクト公式サイト（SourceForge）</a></li>
+            <li>中国本土のユーザー：各クラウドドライブプロバイダーの共有リンクからダウンロード</li>
+          </ul>
+
+          <h2>Legacy BIOS ブートサポートへの約束</h2>
+          <p>マイクロソフトは2027年1月から、Windows 11 27H2 以降の新しいビルド（および将来のバージョン）における Legacy BIOS ブートのサポートを完全に廃止します（<a href="https://support.microsoft.com/ja-jp/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases" target="_blank" rel="noopener">こちらの投稿</a>を参照）。これにより、一部の PC では Windows 11 27H2（および将来の新しいビルド）へアップグレードできなくなります。現在、ほとんどの PC は UEFI ブートに対応していますが、UEFI ブートに対応していない PC も依然として存在します。Evernight Vista は UEFI ブートだけでなく Legacy BIOS ブートにも対応することをお約束します。将来の Evernight Vista の新しいバージョンであっても、Legacy BIOS ブートのサポートを決して廃止しません。</p>
+
+          <h2>ご支援のお願い</h2>
+          <p>Evernight Vistaはあなたの支援を必要としています。あなたの支援があれば私たちは活動を続けられ、世界中のすべてのユーザーが使いやすく導入しやすいFedora系ディストリビューションを利用できるようになります。寄付によるご支援をご検討いただければ、新しいハードウェアをいち早く購入してEvernight Vistaへの対応を進めること、日々の運営費、そしてAI関連の取り組みに役立てることができます。もちろん、Evernight VistaへのプルリクエストやIssueの提出という形でのご貢献も歓迎します。</p>
+
+          <div class="page-foot">
+            <span>Evernight Vista · 45.0 アップデートログ</span>
+            <div class="lang-links">
+              <a href="evernight-vista-45-0-released.html">中文</a>
+              <a href="evernight-vista-45-0-released-en.html">English</a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="toc" aria-label="目次">
+          <button class="toc-toggle" type="button" aria-expanded="false">
+            <span>目次</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+          </button>
+          <p class="toc-title">目次</p>
+          <div class="toc-body">
+            <ul class="toc-list"></ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/site.js?v=7"></script>
+</body>
+</html>

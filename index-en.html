@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista</title>
+  <meta name="description" content="Evernight Vista is a ready-to-use Fedora-based distribution with a fully configured desktop, CJK input and common repositories right after installation." />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="system-logo-white.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/site.css?v=8" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="#home">
+        <img class="theme-img-light" src="fedora_whitelogo_med-light.png" alt="Evernight Vista" />
+        <img class="theme-img-dark" src="fedora_whitelogo_med.png" alt="Evernight Vista" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="is-active">Home</a>
+        <a href="#download">Download</a>
+        <a href="#support">Support</a>
+        <a href="news/index.html">News</a>
+        <a href="docs/index-en.html">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-trigger" type="button" data-lang-toggle aria-label="Switch language" aria-expanded="false">
+            <i class="fas fa-language" aria-hidden="true"></i>
+            <span>English</span>
+            <i class="fas fa-caret-down lang-caret" aria-hidden="true"></i>
+          </button>
+          <div class="lang-menu" data-lang-menu>
+            <a class="lang-option" href="index.html" data-set-lang="zh">简体中文</a>
+            <a class="lang-option is-active" href="index-en.html" data-set-lang="en">English <i class="fas fa-check" aria-hidden="true"></i></a>
+            <a class="lang-option" href="index-ja.html" data-set-lang="ja">日本語</a>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
+          <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="mobile-nav" id="mobile-nav" data-mobile-nav>
+        <a href="#home">Home</a>
+        <a href="#download">Download</a>
+        <a href="#support">Support</a>
+        <a href="news/index.html">News</a>
+        <a href="docs/index-en.html">Docs</a>
+        <div class="mobile-lang">
+          <a href="index.html" data-set-lang="zh">简体中文</a>
+          <a class="is-active" href="index-en.html" data-set-lang="en">English <i class="fas fa-check" aria-hidden="true"></i></a>
+          <a href="index-ja.html" data-set-lang="ja">日本語</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 class="hero-title">Evernight Vista</h1>
+          <p class="hero-sub">A ready-to-use Fedora-based distribution</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Download Now <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+            <a class="btn btn-outline" href="#support">Get Support <i class="fas fa-comment" aria-hidden="true"></i></a>
+            <span class="version-note">Latest Version: 45.0</span>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <img class="theme-img-light" src="splash.webp" alt="Evernight Vista desktop preview (light theme)" />
+          <img class="theme-img-dark" src="splash-dark.webp" alt="Evernight Vista desktop preview (dark theme)" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap">
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-gift" aria-hidden="true"></i></div>
+            <h3>Out of the Box</h3>
+            <p>Answer a few questions during setup and land on a fully configured desktop with CJK input, essential apps and repositories.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+            <h3>Wider Hardware Support</h3>
+            <p>Powered by a CachyOS-based kernel for strong performance and compatibility with modern hardware and peripherals.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-cloud-download-alt" aria-hidden="true"></i></div>
+            <h3>Easy Install</h3>
+            <p>Anaconda WebUI graphical installer – just answer a few questions to finish the installation.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
+            <h3>Quick to Learn</h3>
+            <p>A familiar Windows-like workflow with just a single Recycle Bin on the desktop, while keeping Fedora's openness. Beginners can get comfortable within hours.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+            <h3>Rich Ecosystem</h3>
+            <p>Fedora, RPM Fusion and Terra repositories included. Easily install WeChat, QQ and more via Flatpak and Linyaps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="panel">
+          <h2>Download Center</h2>
+          <span class="version-note">Latest Version: 45.0 (Jan 1, 2027 Fri)</span>
+          <a class="btn btn-primary" href="https://sourceforge.net/projects/evernight-vista/files/latest/download" target="_blank" rel="noopener">
+            Go to Download Page <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Technical Support</h2>
+          <p>Multiple channels to assist you anytime.</p>
+        </div>
+        <div class="contact-card">
+          <h3><i class="fas fa-headset" aria-hidden="true"></i> Contact Us</h3>
+          <div class="contact-row">
+            <span class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+            <div>
+              <h4>Email Support</h4>
+              <a href="mailto:13278297951@sina.cn">13278297951@sina.cn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="wrap">
+        <div class="panel">
+          <h2>Out-of-the-box Fedora distribution</h2>
+          <p class="panel-sub">Simpler, easier, and more beginner-friendly</p>
+          <a class="btn btn-primary" href="https://sourceforge.net/projects/evernight-vista/files/latest/download" target="_blank" rel="noopener">
+            Download Now <i class="fas fa-download" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Community</h3>
+          <ul>
+            <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=xxx" target="_blank" rel="noopener"><i class="fab fa-qq" aria-hidden="true"></i> QQ Group (942117790)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>More</h3>
+          <ul>
+            <li><a href="https://github.com/EvernightFedora/evernight-vista" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://distrowatch.com/table.php?distribution=evernight" target="_blank" rel="noopener"><i class="fas fa-heart" aria-hidden="true"></i> Support us on DistroWatch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="system-logo-white.png" alt="Evernight Vista" />
+          <span>Evernight Vista</span>
+        </div>
+        <p class="footer-copy">© 2027 Evernight Vista Team. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="assets/site.js?v=8"></script>
+</body>
+</html>
