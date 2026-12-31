@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista 44.0.1 更新日志</title>
+  <meta name="description" content="Evernight Vista 44.0.1 正式版发布：WSL 支持、手柄与键盘修复、Darkly 外观引擎与玲珑商店社区版。" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <script>
+    (function () {
+      /* 仅在直接访问网址时按系统语言检测；站内跳转（带 lang 参数或同站来源）不强制跳转 */
+      try {
+        if (new URLSearchParams(window.location.search).has('lang')) return;
+      } catch (e) {}
+      if (document.referrer) {
+        try {
+          if (new URL(document.referrer).origin === window.location.origin) return;
+        } catch (e) {}
+      }
+      var sysLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      /* 该版本暂无日文版，日文与非中文环境统一跳转到英文版 */
+      if (sysLang && sysLang.indexOf('zh') !== 0) {
+        window.location.replace('44-0-1-released-en.html');
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/webp" href="../system-logo-white.webp" />
+  <link rel="stylesheet" href="assets/site.css?v=10" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="../system-logo-white.webp" alt="Evernight Vista Logo" />
+        <span class="brand-name">Evernight Vista</span>
+        <span class="brand-tag">44.0.1</span>
+      </a>
+      <div class="header-actions">
+        <a class="pill is-active" href="44-0-1-released-zh-cn.html" data-set-lang="zh">中文</a>
+        <a class="pill" href="44-0-1-released-en.html" data-set-lang="en">EN</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" /></svg>
+        </button>
+        <a class="pill" href="index.html">← 返回列表</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="release">
+    <div class="wrap">
+      <div class="release-layout">
+
+        <article class="article">
+          <h1>Evernight Vista 44.0.1 正式版发布：增强你的体验！</h1>
+
+          <h2>发布时间</h2>
+          <p>2026年7月29日</p>
+
+          <h2>简介</h2>
+          <p>Evernight Vista基于Fedora发行版，能让新手用户零门槛的轻松上手的Fedora系发行版，致力于提供流畅、快速的使用体验。本次是夏季更新汇总，带来了硬件支持、新功能和BUG修复</p>
+
+          <h2>WSL平台</h2>
+          <p>支持在Windows 10 2004或更高版本和Windows 11的操作系统使用Evernight Vista（需要安装Windows Subsystem for Linux，且必须是WSL2）</p>
+          <img class="shot" loading="lazy" src="44.0.1/WSL.webp" alt="WSL" />
+
+          <h2>硬件支持方面</h2>
+          <p><strong>手柄：</strong>已支持北通鲲鹏70异环联名款手柄（BTP-KP70C），感谢Github的VegetablCat提供修复源码</p>
+          <img class="shot" loading="lazy" src="44.0.1/joysticksupport.webp" alt="手柄支持" />
+          <p><strong>键盘：</strong>修复了Xiaomi Book Pro 14 2026款的键盘不加任何内核参数时，键盘不工作的问题</p>
+
+          <h2>界面变化 &amp; 新功能</h2>
+          <p>默认使用Darkly外观引擎，使konsole、dolphin文件资源管理器界面默认模糊透明</p>
+          <img class="shot" loading="lazy" src="44.0.1/newui.webp" alt="新界面" />
+
+          <p>任务栏悬浮回归，任务栏样式更新</p>
+          <p>GRUB2启动界面更新</p>
+          <img class="shot" loading="lazy" src="44.0.1/grubui.webp" alt="GRUB界面" />
+
+          <p>输入法皮肤采用SVG设计，兼容高分辨率与HIDPI技术</p>
+          <img class="shot" loading="lazy" src="44.0.1/light-input.webp" alt="浅色输入法" />
+          <img class="shot" loading="lazy" src="44.0.1/dark-input.webp" alt="深色输入法" />
+
+          <p>一键安装实用工具回归</p>
+          <img class="shot" loading="lazy" src="44.0.1/tools.webp" alt="一键安装工具" />
+
+          <p>玲珑应用商店正式升级为社区版本，支持多语言</p>
+          <img class="shot" loading="lazy" src="44.0.1/linyaps.webp" alt="玲珑应用商店" />
+
+          <p>新增dnf5图形化安装，能轻松的一键安装、更新、卸载RPM包</p>
+          <img class="shot" loading="lazy" src="44.0.1/dnf5gui.webp" alt="DNF5图形化" />
+
+          <p>系统强调色更新</p>
+          <img class="shot" loading="lazy" src="44.0.1/Color.webp" alt="系统强调色" />
+
+          <p>CLI实用命令添加，例如一键更新命令update，不需要通过输入dnf5复杂的命令行了</p>
+          <p>添加某些发行版的终端字体符号支持</p>
+          <p>开机动画、鼠标指针显著改进</p>
+          <p>Klassy设置入口回归并翻译了UI</p>
+
+          <h2>功能增强 &amp; BUG修复</h2>
+          <ul>
+            <li>Fsearch更新到0.3正式版本，首次打开时自动索引home和mnt目录</li>
+            <li>如意玲珑商店在安装、卸载和更新玲珑软件时不需要验证密码</li>
+            <li>修复了OOBE阶段，笔记本电脑合盖后并唤醒过来时无法继续设置操作系统的情况</li>
+            <li>修复了dolphin root环境下与Evernight Vista默认外观界面不一致的问题</li>
+            <li>由于性能问题，移除了scx-sched组件</li>
+            <li>安全启动策略更新</li>
+            <li>默认使用mksquashfs打包安装文件</li>
+          </ul>
+
+          <div class="page-foot">
+            <span>Evernight Vista · 44.0.1 更新日志</span>
+            <div class="lang-links">
+              <a href="44-0-1-released-en.html">English</a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="toc" aria-label="本页目录">
+          <button class="toc-toggle" type="button" aria-expanded="false">
+            <span>本页目录</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+          </button>
+          <p class="toc-title">目录</p>
+          <div class="toc-body">
+            <ul class="toc-list"></ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/site.js?v=7"></script>
+</body>
+</html>

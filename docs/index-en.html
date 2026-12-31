@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista · Documentation</title>
+  <meta name="description" content="Evernight Vista documentation: introduction, why choose Evernight Vista, installation guide, download and ISO image selection." />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/webp" href="../system-logo-white.webp" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/site.css?v=8" />
+  <link rel="stylesheet" href="assets/docs.css?v=5" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="../index-en.html">
+        <img class="theme-img-light" src="../fedora_whitelogo_med-light.webp" alt="Evernight Vista" />
+        <img class="theme-img-dark" src="../fedora_whitelogo_med.webp" alt="Evernight Vista" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index-en.html">Home</a>
+        <a href="../index-en.html#download">Download</a>
+        <a href="../index-en.html#support">Support</a>
+        <a href="../news/index.html">News</a>
+        <a href="index-en.html" class="is-active">Docs</a>
+        <a href="../donate-en.html">Donate</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-trigger" type="button" data-lang-toggle aria-label="Switch language" aria-expanded="false">
+            <i class="fas fa-language" aria-hidden="true"></i>
+            <span>English</span>
+            <i class="fas fa-caret-down lang-caret" aria-hidden="true"></i>
+          </button>
+          <div class="lang-menu" data-lang-menu>
+            <a class="lang-option" href="index.html" data-set-lang="zh">简体中文</a>
+            <a class="lang-option is-active" href="index-en.html" data-set-lang="en">English <i class="fas fa-check" aria-hidden="true"></i></a>
+            <a class="lang-option" href="index-ja.html" data-set-lang="ja">日本語</a>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
+          <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="mobile-nav" id="mobile-nav" data-mobile-nav>
+        <a href="../index-en.html">Home</a>
+        <a href="../index-en.html#download">Download</a>
+        <a href="../index-en.html#support">Support</a>
+        <a href="../news/index.html">News</a>
+        <a href="index-en.html">Docs</a>
+        <a href="../donate-en.html">Donate</a>
+        <div class="mobile-lang">
+          <a href="index.html" data-set-lang="zh">简体中文</a>
+          <a class="is-active" href="index-en.html" data-set-lang="en">English <i class="fas fa-check" aria-hidden="true"></i></a>
+          <a href="index-ja.html" data-set-lang="ja">日本語</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <p class="doc-crumbs">
+          <a href="../index-en.html">Home</a>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          <span>Docs</span>
+        </p>
+        <h1 class="doc-title">Evernight Vista Documentation</h1>
+        <p class="doc-sub">Learn what Evernight Vista is, why you should choose it, how to install it, and how to download it and pick the right ISO image.</p>
+        <div class="doc-meta">
+          <span class="doc-chip"><i class="fas fa-book-open" aria-hidden="true"></i> 4 chapters</span>
+          <span class="doc-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> Based on Fedora Linux</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap doc-layout">
+      <aside class="doc-sidebar">
+        <nav class="doc-nav" aria-label="Table of contents">
+          <p class="doc-nav-title"><i class="fas fa-bars-staggered" aria-hidden="true"></i> Contents</p>
+          <ol>
+            <li>
+              <a href="#chapter-1">Introduction</a>
+              <ul>
+                <li><a href="#intro-solve">1.1 What problems does it solve?</a></li>
+                <li><a href="#intro-iso">1.2 Choosing the right ISO image</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-2">Why choose Evernight Vista</a>
+              <ul>
+                <li><a href="#why-out-of-box">2.1 Ready out of the box, without limits</a></li>
+                <li><a href="#why-hardware">2.2 Hardware support, no barriers</a></li>
+                <li><a href="#why-copr">2.3 Copr ecosystem for RPM packages</a></li>
+                <li><a href="#why-open">2.4 Open configuration, ideas welcome</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-3">Download</a>
+              <ul>
+                <li><a href="#download-upgrade">3.1 Existing Evernight Vista users</a></li>
+                <li><a href="#download-iso">3.2 How to choose an ISO image</a></li>
+                <li><a href="#download-verify">3.3 Verifying the downloaded file</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-4">Installation</a>
+              <ul>
+                <li><a href="#install-requirements">4.1 System requirements</a></li>
+                <li><a href="#install-start">4.2 Starting the installation</a></li>
+                <li><a href="#install-faq">4.3 Troubleshooting</a></li>
+              </ul>
+            </li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="doc-body">
+        <!-- ============ Chapter 1 ============ -->
+        <section class="doc-chapter" id="chapter-1">
+          <header class="chapter-head">
+            <span class="chapter-num">Chapter 1</span>
+            <h2>Introduction</h2>
+          </header>
+
+          <p class="lead">Evernight Vista is based on Fedora Linux and is 100% open source. It combines the beginner-friendly experience of Linux Mint with the advantage of Fedora's up-to-date packages, so you can use it without any technical knowledge.</p>
+
+          <h3 id="intro-solve"><span class="h-num">1.1</span> What problems does it solve?</h3>
+          <p>Fedora Linux is easy to install, but most post-install configuration has to be done from the command line — installing an NVIDIA graphics driver or changing the system repositories, for example. Evernight Vista turns these configuration tasks into graphical settings, so you can understand what you are configuring.</p>
+
+          <h3 id="intro-iso"><span class="h-num">1.2</span> Choosing the right ISO image</h3>
+          <p>Evernight Vista provides two ISO images:</p>
+          <ul class="doc-list">
+            <li><strong>Standard Edition</strong>: for Intel and AMD x86_64 devices</li>
+            <li><strong>Honor Edition</strong>: for HONOR MagicBook Pro 14 2025 (FMB-P) devices, including DSDT fixes and matching driver support</li>
+          </ul>
+        </section>
+
+        <!-- ============ Chapter 2 ============ -->
+        <section class="doc-chapter" id="chapter-2">
+          <header class="chapter-head">
+            <span class="chapter-num">Chapter 2</span>
+            <h2>Why choose Evernight Vista</h2>
+          </header>
+
+          <p class="lead">Evernight Vista is more than Fedora Linux with a desktop environment preinstalled. It treats the installer, desktop presets, repositories, hardware support and everyday tools as one distribution, so the system is ready to use right after installation while keeping Fedora Linux's openness and customisability.</p>
+
+          <h3 id="why-out-of-box"><span class="h-num">2.1</span> Ready out of the box, without limits</h3>
+          <p>Evernight Vista ships by default with a Chinese input environment, distribution themes, icons, wallpapers, common hardware components, software sources and graphical tools, which saves you from configuring a base system item by item.</p>
+
+          <h3 id="why-hardware"><span class="h-num">2.2</span> Hardware support, no barriers</h3>
+          <p>Evernight Vista supports newer hardware, so you can start using it without installing extra drivers (except NVIDIA proprietary drivers and other special drivers). DSDT fix support is also available for the MagicBook Pro 14 2025.</p>
+
+          <h3 id="why-copr"><span class="h-num">2.3</span> Copr ecosystem for RPM packages</h3>
+          <p>Evernight Vista is fully compatible with Fedora Linux, so you can enable certain Copr repositories with a single click.</p>
+
+          <h3 id="why-open"><span class="h-num">2.4</span> Open configuration, ideas welcome</h3>
+          <p>All Evernight Vista configuration files are publicly available in the official Evernight Vista GitHub repository. You can submit new default configurations through an Issue or a Pull Request.</p>
+        </section>
+
+        <!-- ============ Chapter 3 ============ -->
+        <section class="doc-chapter" id="chapter-3">
+          <header class="chapter-head">
+            <span class="chapter-num">Chapter 3</span>
+            <h2>Download</h2>
+          </header>
+
+          <p class="lead">Evernight Vista is distributed as ISO image files. After downloading, be sure to verify the file name and the SHA-256 checksum.</p>
+
+          <h3 id="download-upgrade"><span class="h-num">3.1</span> Existing Evernight Vista users</h3>
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">Tip</p>
+              <p>Evernight Vista can be updated with dnf5 — a full reinstall of the operating system is not required.</p>
+            </div>
+          </div>
+
+          <p>For major version upgrades, use dnf5's system-upgrade. Note that users on Evernight Vista 44.x or earlier must temporarily disable dnf5's protection against removing the running kernel, and must also replace a repo file, to upgrade to Evernight Vista 45.0.</p>
+          <p>To disable dnf5's protection against removing the running kernel, run:</p>
+          <pre class="doc-code"><code>sudo grep -q '^protect_running_kernel=' /etc/dnf/dnf.conf || sudo sed -i '$a protect_running_kernel=False' /etc/dnf/dnf.conf</code></pre>
+          <p>After temporarily disabling dnf5's protection against removing the running kernel, run the following three commands in a terminal:</p>
+
+          <pre class="doc-code"><code>sudo cp /etc/yum.repos.d/evernight-vista-system.repo /etc/yum.repos.d/evernight-vista-system.repo.bak
+sudo rm /etc/yum.repos.d/evernight-vista-system.repo
+sudo bash -c 'cat &gt; /etc/yum.repos.d/evernight-vista-system.repo &lt;&lt;"EOF"
+[evernight-vista-system]
+name=Evernight Vista $releasever Core
+baseurl=https://download.copr.fedorainfracloud.org/results/evernightvista/evernight-vista/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/evernightvista/evernight-vista/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1
+EOF'</code></pre>
+
+          <p>Once that is done, you can start the in-place upgrade:</p>
+
+          <pre class="doc-code"><code>sudo dnf system-upgrade --releasever=45 download --exclude=plasma-login-manager,kde-settings-plasmalogin,kcm-plasmalogin,plasma-setup --enablerepo=updates-testing</code></pre>
+
+          <p>Be sure to check the dependencies so that the system can still boot after the in-place upgrade.</p>
+          <p>Once the upgrade is ready, run the following command to reboot into the upgrade process:</p>
+
+          <pre class="doc-code"><code>sudo dnf system-upgrade reboot -y</code></pre>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Warning</p>
+              <p>Before entering the upgrade process, save your work, since any unsaved work will be lost. Do not cut the power while the in-place upgrade is running. If you are on a laptop, connect the power adapter before you start.</p>
+            </div>
+          </div>
+
+          <p>After the upgrade is complete, do not forget to open a terminal and remove the setting that disables dnf5's protection against removing the running kernel:</p>
+          <pre class="doc-code"><code>sudo sed -i '/^[[:space:]]*protect_running_kernel[[:space:]]*=[[:space:]]*False[[:space:]]*$/d' /etc/dnf/dnf.conf</code></pre>
+
+          <h3 id="download-iso"><span class="h-num">3.2</span> How to choose an ISO image</h3>
+          <p>The Honor Edition targets MagicBook Pro 14 2025 (FMB-P) devices and includes DSDT fixes and matching driver support. If you use this device, choose the Honor Edition; otherwise choose the standard edition.</p>
+          <p class="doc-note">The Standard Edition supports Intel and AMD x86_64 devices; the Honor Edition is intended only for the HONOR MagicBook Pro 14 2025 (FMB-P).</p>
+
+          <h3 id="download-verify"><span class="h-num">3.3</span> Verifying the downloaded file</h3>
+          <p>After downloading, don't forget to verify the file, otherwise the installation may fail or the system may not boot. For the Evernight Vista 45.0 release build, the SHA256 is:</p>
+          <pre class="doc-code"><code>098999b7fe05b399cf073efbe4f27a8402eb4004cf388b23dca4717b072a94f9</code></pre>
+          <p>For the Evernight Vista 45.0 Honor FMB-P build, the SHA256 is:</p>
+          <pre class="doc-code"><code>f61f81c93379476466a284af5d9025e6a164cdeeb2e54075c198c691d11c5248</code></pre>
+        </section>
+
+        <!-- ============ Chapter 4 ============ -->
+        <section class="doc-chapter" id="chapter-4">
+          <header class="chapter-head">
+            <span class="chapter-num">Chapter 4</span>
+            <h2>Installation</h2>
+          </header>
+
+          <p class="lead">This chapter covers the hardware requirements for installing Evernight Vista, the complete installation flow, and how to deal with common problems during installation.</p>
+
+          <h3 id="install-requirements"><span class="h-num">4.1</span> System requirements</h3>
+          <p>To install Evernight Vista, your computer must meet the following minimum requirements:</p>
+          <ul class="doc-list">
+            <li><strong>Processor</strong>: a CPU running at 1 GHz or faster with SSE4.2 and 64-bit support</li>
+            <li><strong>Memory (RAM)</strong>: at least 2 GB, 4 GB recommended</li>
+            <li><strong>Storage</strong>: at least 16 GB of disk space (with hibernation disabled)</li>
+            <li><strong>Hibernation</strong>: 64 GB or more of disk space if you want to enable hibernation</li>
+            <li><strong>Graphics</strong>: a GPU that supports Wayland</li>
+          </ul>
+
+          <h3 id="install-start"><span class="h-num">4.2</span> Starting the installation</h3>
+          <ol class="doc-steps">
+            <li>Enter the BIOS or UEFI firmware settings and set the USB drive or CD-ROM as the highest boot priority.</li>
+            <li>After booting you will see three options; choose "Start Evernight Vista 45.0 Live" to enter the Evernight Vista LiveCD.</li>
+            <li>Once you are in the LiveCD, click the icon below to open the installer.</li>
+          </ol>
+
+          <figure class="doc-figure">
+            <img src="assets/install/en/boot-menu.webp" alt="GRUB2 boot menu with Start Evernight Vista 45.0 Live, Troubleshooting and UEFI Firmware Settings" loading="lazy" />
+            <figcaption>The GRUB2 menu shown at boot, with "Start Evernight Vista 45.0 Live" selected by default</figcaption>
+          </figure>
+
+          <figure class="doc-figure is-icon">
+            <img src="assets/install/en/installer-icon.webp" alt="The installer icon on the LiveCD desktop" loading="lazy" />
+            <figcaption>The installer icon on the LiveCD desktop</figcaption>
+          </figure>
+
+          <div class="doc-note">
+            <p>If you boot the Evernight Vista image with Ventoy, first select the Evernight Vista ISO image file, then choose "Boot in GRUB2 Mode".</p>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Warning</p>
+              <p>If you boot the Evernight Vista image with Ventoy, you must update Ventoy on the USB drive to 1.1.18 or later, otherwise booting will hang at the dracut init stage.</p>
+            </div>
+          </div>
+
+          <p>In the installer you can choose the default system language.</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/en/language.webp" alt="Language selection on the installer welcome page, with Simplified Chinese (China) selected by default" loading="lazy" />
+            <figcaption>Choose the default system language on the welcome page</figcaption>
+          </figure>
+
+          <p>Choose an installation destination. If you already have one or more operating systems installed, you will see four options:</p>
+          <ul class="doc-list">
+            <li><strong>Share the disk with other operating systems</strong>: resize ext4, ntfs and other file systems, then install Evernight Vista</li>
+            <li><strong>Use the entire disk</strong>: erase all partitions on the disk and install Evernight Vista from scratch</li>
+            <li><strong>Mount point configuration</strong>: assign mount points such as root and the EFI system partition as needed, then install Evernight Vista</li>
+            <li><strong>Custom partitioning</strong>: configure partitions manually</li>
+          </ul>
+
+          <figure class="doc-figure">
+            <img src="assets/install/en/destination.webp" alt="Installation destination page offering share the disk, use the entire disk and mount point configuration" loading="lazy" />
+            <figcaption>Choose the disk and installation method under "Installation Destination"</figcaption>
+          </figure>
+
+          <p>If the disk is brand new, or all of its partitions have already been deleted, there are only two options: "Use the entire disk" and the "Custom partitioning" link.</p>
+
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">Tip</p>
+              <p>If you do not plan to install another operating system later, we recommend "Use the entire disk"; Evernight Vista will configure the new partitions automatically.</p>
+            </div>
+          </div>
+
+          <p>To configure custom partitions, click the link text "If none of the above apply, use the storage editor to create custom partitions before continuing".</p>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Warning</p>
+              <p>Changes made in the storage editor when creating custom partitions take effect immediately. Back up your data before you start to avoid data loss caused by a mistake.</p>
+            </div>
+          </div>
+
+          <p>You can enable disk encryption as needed to protect your data as much as possible.</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/en/encryption.webp" alt="Encryption options on the storage configuration page, including the boot keyboard layout and encryption passphrase" loading="lazy" />
+            <figcaption>Enable disk encryption under "Storage Configuration"</figcaption>
+          </figure>
+
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">Recommendation</p>
+              <p>Pair encryption with TPM2 (Trusted Platform Module 2.0) and Secure Boot. This keeps your data safe while sparing you from typing a password at every boot (requires additional configuration).</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Warning</p>
+              <p>Once installation is complete, the keyboard layout configured before encryption can no longer be changed.</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Warning</p>
+              <p>If you forget the encryption password, or want to permanently disable the encrypted partition, you can only delete the encrypted partition and reinstall Evernight Vista, which will lose all data on the encrypted partition you decide to delete.</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">Note</p>
+              <p>Encryption cannot be enabled if you choose "Use the entire disk", because it requires a separate boot partition.</p>
+            </div>
+          </div>
+
+          <p>Finally, review the installation summary.</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/en/summary.webp" alt="Review and install page showing the operating system, language, host name, installation type and storage summary" loading="lazy" />
+            <figcaption>The installation summary on the "Review and Install" page</figcaption>
+          </figure>
+
+          <p>The summary page lets you set the host name. If existing partitions will be changed, it clearly states what happens to each partition and which operating system will be removed. If everything looks correct, select "I understand that all existing data on the selected disks will be deleted", then click "Delete data and start installation".</p>
+
+          <p>After installation, click Restart. When you boot into Evernight Vista you will be taken to the Evernight Vista OOBE page, where you can follow the prompts to set the language, keyboard layout, appearance and user account. Once you sign in to the new account, the Plasma Welcome Center will guide you through getting started with Evernight Vista.</p>
+
+          <h3 id="install-faq"><span class="h-num">4.3</span> Troubleshooting</h3>
+
+          <div class="doc-qa">
+            <p class="doc-qa-q">What should I do if I get a bad shim error?</p>
+            <p>The error occurs because Secure Boot is enabled in your UEFI firmware and the Evernight Vista kernel has not been enrolled in MOK. To fix it, go to the first GRUB2 screen of the LiveCD, choose "Troubleshooting", then "Register MOK Cert", press any key within 10 seconds, choose "Enroll key from disk", then "ANACONDA", "EFI", "BOOT", and finally "miryugaming.cer"; choose "Continue", then "Yes", and finally "Reboot". Once enrolled, you will not need to enroll the Evernight Vista kernel in MOK again.</p>
+          </div>
+
+          <div class="doc-qa">
+            <p class="doc-qa-q">Installation fails at around 95% with error 23</p>
+            <p>The ISO file may be corrupted. Verify the sha256 checksum after copying the image file.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Community</h3>
+          <ul>
+            <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=xxx" target="_blank" rel="noopener"><i class="fab fa-qq" aria-hidden="true"></i> QQ Group (942117790)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>More</h3>
+          <ul>
+            <li><a href="https://github.com/evernightvista" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://distrowatch.com/table.php?distribution=evernight" target="_blank" rel="noopener"><i class="fas fa-heart" aria-hidden="true"></i> Support us on DistroWatch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="../system-logo-white.webp" alt="Evernight Vista" />
+          <span>Evernight Vista</span>
+        </div>
+        <p class="footer-copy">© 2027 Evernight Vista Team. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../assets/site.js?v=8"></script>
+  <script>
+    /* Highlight the current section in the sidebar */
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.doc-nav a[href^="#"]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+
+      var map = {};
+      links.forEach(function (a) {
+        map[a.getAttribute('href').slice(1)] = a;
+      });
+
+      var targets = Object.keys(map)
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      var visible = {};
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            visible[entry.target.id] = entry.isIntersecting;
+          });
+
+          var current = targets.filter(function (t) { return visible[t.id]; })[0];
+          if (!current) return;
+
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          map[current.id].classList.add('is-active');
+        },
+        { rootMargin: '-84px 0px -62% 0px', threshold: 0 }
+      );
+
+      targets.forEach(function (t) { observer.observe(t); });
+    })();
+  </script>
+</body>
+</html>

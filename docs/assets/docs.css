@@ -1,0 +1,547 @@
+/* ================= 文档页 ================= */
+.doc-hero {
+  padding: 48px 0 6px;
+}
+
+.doc-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.doc-crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.doc-crumbs a:hover {
+  color: var(--accent);
+}
+
+.doc-crumbs i {
+  font-size: 0.6rem;
+  opacity: 0.6;
+}
+
+.doc-title {
+  margin-top: 16px;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  background: var(--hero-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.doc-sub {
+  margin-top: 14px;
+  max-width: 46em;
+  color: var(--text-soft);
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.doc-chip i {
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+/* 布局：侧栏目录 + 正文 */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding: 32px 0 72px;
+}
+
+.doc-sidebar {
+  position: sticky;
+  top: 84px;
+}
+
+.doc-nav {
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  padding: 18px 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
+}
+
+.doc-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-left: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.doc-nav-title i {
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.doc-nav ol,
+.doc-nav ul {
+  list-style: none;
+}
+
+.doc-nav > ol > li {
+  margin-bottom: 4px;
+}
+
+.doc-nav > ol > li > a {
+  display: block;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 9px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.doc-nav ul {
+  margin: 2px 0 8px 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.doc-nav ul a {
+  display: block;
+  padding: 5px 10px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.doc-nav a:hover,
+.doc-nav a.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 章节卡片 */
+.doc-chapter {
+  padding: 34px 36px 38px;
+  margin-bottom: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 88px;
+}
+
+.chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.chapter-num {
+  padding: 4px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.doc-chapter h2 {
+  font-size: clamp(1.42rem, 2.4vw, 1.8rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* 章节正文 */
+.doc-chapter p {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--text-soft);
+}
+
+.doc-chapter .lead {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.doc-chapter h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 30px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  scroll-margin-top: 88px;
+}
+
+.h-num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.doc-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.doc-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.doc-list li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.doc-list strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.doc-note {
+  margin-top: 18px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* 绿色提示 */
+.doc-tip {
+  --tip-fg: #1b8a4b;
+  --tip-line: #2ea55f;
+  --tip-bg: rgba(46, 165, 95, 0.1);
+  --tip-border: rgba(46, 165, 95, 0.3);
+  display: flex;
+  gap: 13px;
+  margin-top: 18px;
+  padding: 15px 18px;
+  border: 1px solid var(--tip-border);
+  border-left: 3px solid var(--tip-line);
+  border-radius: var(--radius-sm);
+  background: var(--tip-bg);
+}
+
+:root[data-theme="dark"] .doc-tip {
+  --tip-fg: #6ee7a0;
+  --tip-line: #4ade80;
+  --tip-bg: rgba(74, 222, 128, 0.1);
+  --tip-border: rgba(74, 222, 128, 0.28);
+}
+
+.doc-tip-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  font-size: 0.76rem;
+  color: #ffffff;
+  background: var(--tip-line);
+  border-radius: 50%;
+}
+
+:root[data-theme="dark"] .doc-tip-icon {
+  color: #04220f;
+}
+
+.doc-tip-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--tip-fg);
+}
+
+.doc-chapter .doc-tip p {
+  margin-top: 5px;
+  font-size: 0.93rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+/* 安装步骤 */
+.doc-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-left: 22px;
+}
+
+.doc-steps li {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.doc-steps li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.doc-steps strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 黄色警告 */
+.doc-warn {
+  --warn-fg: #a8620a;
+  --warn-line: #e0a03c;
+  --warn-bg: rgba(224, 160, 60, 0.1);
+  --warn-border: rgba(224, 160, 60, 0.32);
+  display: flex;
+  gap: 13px;
+  margin-top: 18px;
+  padding: 15px 18px;
+  border: 1px solid var(--warn-border);
+  border-left: 3px solid var(--warn-line);
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+}
+
+:root[data-theme="dark"] .doc-warn {
+  --warn-fg: #f7cf7b;
+  --warn-line: #f0b64f;
+  --warn-bg: rgba(240, 182, 79, 0.1);
+  --warn-border: rgba(240, 182, 79, 0.28);
+}
+
+.doc-warn-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  font-size: 0.74rem;
+  color: #ffffff;
+  background: var(--warn-line);
+  border-radius: 50%;
+}
+
+:root[data-theme="dark"] .doc-warn-icon {
+  color: #2a1a02;
+}
+
+.doc-warn-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--warn-fg);
+}
+
+.doc-chapter .doc-warn p {
+  margin-top: 5px;
+  font-size: 0.93rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+/* 安装截图 */
+.doc-figure {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.doc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.doc-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
+.doc-figure.is-icon img {
+  width: auto;
+  max-width: 132px;
+  margin: 0 auto;
+}
+
+/* 命令代码块 */
+.doc-code {
+  margin-top: 14px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: "MiSans", "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: rgba(127, 127, 127, 0.08);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  white-space: pre;
+}
+
+/* 命令代码块：悬停一键复制 */
+.doc-code-wrap {
+  position: relative;
+}
+
+.doc-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-soft);
+  background: var(--bg-solid);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.doc-code-wrap:hover .doc-code-copy,
+.doc-code-copy:focus-visible,
+.doc-code-copy.is-copied {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.doc-code-copy:hover,
+.doc-code-copy.is-copied {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+@media (hover: none) {
+  .doc-code-copy {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* 疑难解答 */
+.doc-qa {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.doc-qa-q {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.doc-chapter .doc-qa p {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.doc-chapter .doc-qa code {
+  padding: 1px 6px;
+  font-size: 0.86em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .doc-sidebar {
+    position: static;
+  }
+
+  .doc-nav {
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .doc-chapter {
+    padding: 26px 20px 28px;
+  }
+}

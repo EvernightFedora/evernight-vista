@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista · ドキュメント</title>
+  <meta name="description" content="Evernight Vista ドキュメント：概要、Evernight Vista を選ぶ理由、インストール手順、ダウンロードと ISO イメージの選び方。" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/webp" href="../system-logo-white.webp" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/site.css?v=8" />
+  <link rel="stylesheet" href="assets/docs.css?v=5" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="../index-ja.html">
+        <img class="theme-img-light" src="../fedora_whitelogo_med-light.webp" alt="Evernight Vista" />
+        <img class="theme-img-dark" src="../fedora_whitelogo_med.webp" alt="Evernight Vista" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index-ja.html">ホーム</a>
+        <a href="../index-ja.html#download">ダウンロード</a>
+        <a href="../index-ja.html#support">サポート</a>
+        <a href="../news/index.html">ニュース</a>
+        <a href="index-ja.html" class="is-active">ドキュメント</a>
+        <a href="../donate-ja.html">寄付</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-trigger" type="button" data-lang-toggle aria-label="言語を切り替え" aria-expanded="false">
+            <i class="fas fa-language" aria-hidden="true"></i>
+            <span>日本語</span>
+            <i class="fas fa-caret-down lang-caret" aria-hidden="true"></i>
+          </button>
+          <div class="lang-menu" data-lang-menu>
+            <a class="lang-option" href="index.html" data-set-lang="zh">简体中文</a>
+            <a class="lang-option" href="index-en.html" data-set-lang="en">English</a>
+            <a class="lang-option is-active" href="index-ja.html" data-set-lang="ja">日本語 <i class="fas fa-check" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="テーマを切り替え" aria-pressed="false">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
+          <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="mobile-nav" id="mobile-nav" data-mobile-nav>
+        <a href="../index-ja.html">ホーム</a>
+        <a href="../index-ja.html#download">ダウンロード</a>
+        <a href="../index-ja.html#support">サポート</a>
+        <a href="../news/index.html">ニュース</a>
+        <a href="index-ja.html">ドキュメント</a>
+        <a href="../donate-ja.html">寄付</a>
+        <div class="mobile-lang">
+          <a href="index.html" data-set-lang="zh">简体中文</a>
+          <a href="index-en.html" data-set-lang="en">English</a>
+          <a class="is-active" href="index-ja.html" data-set-lang="ja">日本語 <i class="fas fa-check" aria-hidden="true"></i></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <p class="doc-crumbs">
+          <a href="../index-ja.html">ホーム</a>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          <span>ドキュメント</span>
+        </p>
+        <h1 class="doc-title">Evernight Vista ドキュメント</h1>
+        <p class="doc-sub">Evernight Vista とは何か、なぜ選ぶべきか、インストール手順、そしてダウンロードと正しい ISO イメージの選び方を説明します。</p>
+        <div class="doc-meta">
+          <span class="doc-chip"><i class="fas fa-book-open" aria-hidden="true"></i> 全 4 章</span>
+          <span class="doc-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> Fedora Linux ベース</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap doc-layout">
+      <aside class="doc-sidebar">
+        <nav class="doc-nav" aria-label="目次">
+          <p class="doc-nav-title"><i class="fas fa-bars-staggered" aria-hidden="true"></i> 目次</p>
+          <ol>
+            <li>
+              <a href="#chapter-1">概要</a>
+              <ul>
+                <li><a href="#intro-solve">1.1 Evernight Vista が解決すること</a></li>
+                <li><a href="#intro-iso">1.2 正しい ISO イメージの選択</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-2">Evernight Vista を選ぶ理由</a>
+              <ul>
+                <li><a href="#why-out-of-box">2.1 すぐに使えて、制限しない</a></li>
+                <li><a href="#why-hardware">2.2 幅広いハードウェア対応</a></li>
+                <li><a href="#why-copr">2.3 Copr エコシステムの活用</a></li>
+                <li><a href="#why-open">2.4 設定は公開、提案を歓迎</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-3">ダウンロード</a>
+              <ul>
+                <li><a href="#download-upgrade">3.1 インストール済みの方</a></li>
+                <li><a href="#download-iso">3.2 ISO イメージの選び方</a></li>
+                <li><a href="#download-verify">3.3 ダウンロードしたファイルの検証</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-4">インストール</a>
+              <ul>
+                <li><a href="#install-requirements">4.1 システム要件</a></li>
+                <li><a href="#install-start">4.2 インストールの開始</a></li>
+                <li><a href="#install-faq">4.3 トラブルシューティング</a></li>
+              </ul>
+            </li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="doc-body">
+        <!-- ============ 第 1 章 ============ -->
+        <section class="doc-chapter" id="chapter-1">
+          <header class="chapter-head">
+            <span class="chapter-num">第 1 章</span>
+            <h2>概要</h2>
+          </header>
+
+          <p class="lead">Evernight Vista は Fedora Linux をベースにした、100% 完全オープンソースのディストリビューションです。Linux Mint のような初心者にやさしい使いやすさと、Fedora のパッケージが常に新しいという利点を兼ね備えており、技術的な知識がなくても気軽に使い始められます。</p>
+
+          <h3 id="intro-solve"><span class="h-num">1.1</span> Evernight Vista が解決すること</h3>
+          <p>Fedora Linux はインストール自体は簡単ですが、インストール後のシステム設定の多くはコマンドラインで行う必要があります。たとえば NVIDIA グラフィックスドライバーのインストールや、システムのソフトウェアソースの変更などです。Evernight Vista はこうした設定作業をグラフィカルな設定に置き換え、何を設定しているのかを理解しながら行えるようにします。</p>
+
+          <h3 id="intro-iso"><span class="h-num">1.2</span> 正しい ISO イメージの選択</h3>
+          <p>Evernight Vista は 2 種類の ISO イメージを提供しています：</p>
+          <ul class="doc-list">
+            <li><strong>標準版</strong>：Intel / AMD x86_64 デバイス向け</li>
+            <li><strong>栄耀版（Honor Edition）</strong>：HONOR MagicBook Pro 14 2025（FMB-P）デバイス向け。DSDT 修正と対応ドライバーのサポートを含みます</li>
+          </ul>
+        </section>
+
+        <!-- ============ 第 2 章 ============ -->
+        <section class="doc-chapter" id="chapter-2">
+          <header class="chapter-head">
+            <span class="chapter-num">第 2 章</span>
+            <h2>Evernight Vista を選ぶ理由</h2>
+          </header>
+
+          <p class="lead">Evernight Vista は、デスクトップ環境をプリインストールしただけの Fedora Linux ではありません。インストーラー、デスクトップのプリセット、ソフトウェアリポジトリ、ハードウェアサポート、定番ツールをひとつのディストリビューションとしてまとめることで、インストール直後からそのまま使える状態にしながら、Fedora Linux のオープンさとカスタマイズ性も維持しています。</p>
+
+          <h3 id="why-out-of-box"><span class="h-num">2.1</span> すぐに使えて、制限しない</h3>
+          <p>Evernight Vista は、中国語入力環境、ディストリビューションのテーマ、アイコン、壁紙、一般的なハードウェアコンポーネント、ソフトウェアソース、GUI ツールを標準で提供し、ベースシステムから一つずつ設定する手間を減らします。</p>
+
+          <h3 id="why-hardware"><span class="h-num">2.2</span> 幅広いハードウェア対応</h3>
+          <p>Evernight Vista は新しいハードウェアに対応しているため、NVIDIA のプロプライエタリドライバーやその他の特殊なドライバーを除き、追加のドライバーをインストールすることなく使い始められます。MagicBook Pro 14 2025 向けには DSDT 修正のサポートもあります。</p>
+
+          <h3 id="why-copr"><span class="h-num">2.3</span> Copr エコシステムの活用</h3>
+          <p>Evernight Vista は Fedora Linux と完全に互換性があるため、一部の Copr リポジトリをワンクリックで有効にできます。</p>
+
+          <h3 id="why-open"><span class="h-num">2.4</span> 設定は公開、提案を歓迎</h3>
+          <p>Evernight Vista の設定ファイルはすべて、Evernight Vista 公式 GitHub リポジトリで完全に公開されています。Issue や Pull Request から新しいデフォルト設定を提案できます。</p>
+        </section>
+
+        <!-- ============ 第 3 章 ============ -->
+        <section class="doc-chapter" id="chapter-3">
+          <header class="chapter-head">
+            <span class="chapter-num">第 3 章</span>
+            <h2>ダウンロード</h2>
+          </header>
+
+          <p class="lead">Evernight Vista は ISO イメージファイルとして配布されています。ダウンロード後は、必ずファイル名と SHA-256 チェックサムを確認してください。</p>
+
+          <h3 id="download-upgrade"><span class="h-num">3.1</span> インストール済みの方</h3>
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">ヒント</p>
+              <p>Evernight Vista は dnf5 でシステムを更新できます。OS を新規インストールし直す必要はありません。</p>
+            </div>
+          </div>
+
+          <p>メジャーバージョンのアップグレードには dnf5 の system-upgrade を使用します。Evernight Vista 44.x 以前から Evernight Vista 45.0 へアップグレードする場合は、dnf5 の実行中カーネル削除保護を一時的に無効化する必要があり、さらに repo ファイルを置き換える必要がある点に注意してください。</p>
+          <p>dnf5 の実行中カーネル削除保護を無効化するには、次を実行します：</p>
+          <pre class="doc-code"><code>sudo grep -q '^protect_running_kernel=' /etc/dnf/dnf.conf || sudo sed -i '$a protect_running_kernel=False' /etc/dnf/dnf.conf</code></pre>
+          <p>dnf5 の実行中カーネル削除保護を一時的に無効化した後、ターミナルで次の 3 つのコマンドを実行します：</p>
+
+          <pre class="doc-code"><code>sudo cp /etc/yum.repos.d/evernight-vista-system.repo /etc/yum.repos.d/evernight-vista-system.repo.bak
+sudo rm /etc/yum.repos.d/evernight-vista-system.repo
+sudo bash -c 'cat &gt; /etc/yum.repos.d/evernight-vista-system.repo &lt;&lt;"EOF"
+[evernight-vista-system]
+name=Evernight Vista $releasever Core
+baseurl=https://download.copr.fedorainfracloud.org/results/evernightvista/evernight-vista/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/evernightvista/evernight-vista/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1
+EOF'</code></pre>
+
+          <p>準備ができたら、インプレースアップグレードを開始できます：</p>
+
+          <pre class="doc-code"><code>sudo dnf system-upgrade --releasever=45 download --exclude=plasma-login-manager,kde-settings-plasmalogin,kcm-plasmalogin,plasma-setup --enablerepo=updates-testing</code></pre>
+
+          <p>依存関係を必ず確認し、インプレースアップグレード後に起動できなくなることを避けてください。</p>
+          <p>システムのアップグレード準備ができたら、次のコマンドで再起動し、アップグレードを実行します：</p>
+
+          <pre class="doc-code"><code>sudo dnf system-upgrade reboot -y</code></pre>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">警告</p>
+              <p>アップグレードを開始する前に、作業中の内容を保存してください。保存していない作業はすべて失われます。インプレースアップグレード中は電源を切らないでください。ノートパソコンの場合は、電源アダプターを接続してから開始してください。</p>
+            </div>
+          </div>
+
+          <p>アップグレード完了後、ターミナルを開いて dnf5 の実行中カーネル削除保護を無効化する設定を削除するのを忘れないでください：</p>
+          <pre class="doc-code"><code>sudo sed -i '/^[[:space:]]*protect_running_kernel[[:space:]]*=[[:space:]]*False[[:space:]]*$/d' /etc/dnf/dnf.conf</code></pre>
+
+          <h3 id="download-iso"><span class="h-num">3.2</span> ISO イメージの選び方</h3>
+          <p>栄耀版は MagicBook Pro 14 2025（FMB-P）デバイス向けで、DSDT 修正と対応ドライバーのサポートを含みます。このデバイスを使用している場合は Honor Edition を、それ以外の場合は通常版を選んでください。</p>
+          <p class="doc-note">標準版は Intel / AMD x86_64 デバイス向けです。栄耀版は HONOR MagicBook Pro 14 2025（FMB-P）専用です。</p>
+
+          <h3 id="download-verify"><span class="h-num">3.3</span> ダウンロードしたファイルの検証</h3>
+          <p>ダウンロード後は必ずファイルを検証してください。検証しないとインストールに失敗したり、起動できなくなるおそれがあります。Evernight Vista 45.0 正式版の SHA256 は次のとおりです。</p>
+          <pre class="doc-code"><code>098999b7fe05b399cf073efbe4f27a8402eb4004cf388b23dca4717b072a94f9</code></pre>
+          <p>Evernight Vista 45.0 栄耀 FMB-P 版の SHA256 は次のとおりです。</p>
+          <pre class="doc-code"><code>f61f81c93379476466a284af5d9025e6a164cdeeb2e54075c198c691d11c5248</code></pre>
+        </section>
+
+        <!-- ============ 第 4 章 ============ -->
+        <section class="doc-chapter" id="chapter-4">
+          <header class="chapter-head">
+            <span class="chapter-num">第 4 章</span>
+            <h2>インストール</h2>
+          </header>
+
+          <p class="lead">本章では、Evernight Vista をインストールするためのハードウェア要件、インストールの流れ、そしてインストール中によくある問題の対処方法を説明します。</p>
+
+          <h3 id="install-requirements"><span class="h-num">4.1</span> システム要件</h3>
+          <p>Evernight Vista のインストールを始めるには、以下の最低要件を満たしている必要があります：</p>
+          <ul class="doc-list">
+            <li><strong>プロセッサ</strong>：1GHz 以上の CPU で、SSE4.2 と 64 ビットに対応していること</li>
+            <li><strong>メモリ（RAM）</strong>：2GB 以上（4GB を推奨）</li>
+            <li><strong>ストレージ</strong>：16GB 以上の空き容量（ハイバネーションを無効にする場合）</li>
+            <li><strong>ハイバネーション</strong>：有効にする場合は 64GB 以上のストレージ</li>
+            <li><strong>グラフィックス</strong>：Wayland に対応した GPU</li>
+          </ul>
+
+          <h3 id="install-start"><span class="h-num">4.2</span> インストールの開始</h3>
+          <ol class="doc-steps">
+            <li>BIOS または UEFI ファームウェアの設定に入り、USB メモリまたは CD-ROM を最優先の起動デバイスに設定します。</li>
+            <li>起動すると 3 つのオプションが表示されます。「Start Evernight Vista 45.0 Live」を選択すると Evernight Vista LiveCD に入れます。</li>
+            <li>LiveCD に入ったら、下のアイコンをクリックしてインストーラーを起動します。</li>
+          </ol>
+
+          <figure class="doc-figure">
+            <img src="assets/install/ja/boot-menu.webp" alt="Start Evernight Vista 45.0 Live、Troubleshooting、UEFI Firmware Settings を含む GRUB2 起動メニュー" loading="lazy" />
+            <figcaption>起動時に表示される GRUB2 メニュー。既定では「Start Evernight Vista 45.0 Live」が選択されています</figcaption>
+          </figure>
+
+          <figure class="doc-figure is-icon">
+            <img src="assets/install/ja/installer-icon.webp" alt="LiveCD デスクトップ上のインストーラーアイコン" loading="lazy" />
+            <figcaption>LiveCD デスクトップ上のインストーラーアイコン</figcaption>
+          </figure>
+
+          <div class="doc-note">
+            <p>Ventoy で Evernight Vista のイメージを起動する場合は、まず Evernight Vista の ISO イメージファイルを選択し、次に「Boot in GRUB2 Mode」を選択してください。</p>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">警告</p>
+              <p>Ventoy で Evernight Vista のイメージを起動する場合は、USB メモリ上の Ventoy を 1.1.18 以降に更新する必要があります。更新しないと dracut init の段階で停止します。</p>
+            </div>
+          </div>
+
+          <p>インストーラーではシステムの既定言語を選択できます。</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/ja/language.webp" alt="インストーラーのようこそ画面での言語選択。既定では簡体字中国語（中国）が選択されています" loading="lazy" />
+            <figcaption>ようこそ画面でシステムの既定言語を選択</figcaption>
+          </figure>
+
+          <p>インストール先を選択します。すでに 1 つ以上の OS がインストールされている場合は、4 つのオプションが表示されます：</p>
+          <ul class="doc-list">
+            <li><strong>他の OS とディスクを共有</strong>：ext4 や ntfs などのファイルシステムのサイズを調整してから Evernight Vista をインストールできます</li>
+            <li><strong>ディスク全体を使用</strong>：ディスク上のすべてのパーティションを削除し、Evernight Vista を新規インストールします</li>
+            <li><strong>マウントポイントの設定</strong>：ルートや EFI システムパーティションなどのマウントポイントを必要に応じて割り当ててから Evernight Vista をインストールします</li>
+            <li><strong>カスタムパーティション</strong>：手動でパーティションを設定します</li>
+          </ul>
+
+          <figure class="doc-figure">
+            <img src="assets/install/ja/destination.webp" alt="他の OS とのディスク共有、ディスク全体の使用、マウントポイントの設定を選べるインストール先ページ" loading="lazy" />
+            <figcaption>「インストール先」でディスクとインストール方法を選択</figcaption>
+          </figure>
+
+          <p>ディスクが新品の場合、またはすべてのパーティションを事前に削除している場合は、「ディスク全体を使用」と「カスタムパーティション」リンクの 2 つだけが表示されます。</p>
+
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">ヒント</p>
+              <p>後から他の OS をインストールする予定がない場合は、「ディスク全体を使用」を選ぶことをおすすめします。Evernight Vista が新しいパーティションを自動的に設定します。</p>
+            </div>
+          </div>
+
+          <p>カスタムパーティションを設定する場合は、「上記のいずれにも該当しない場合は、続行する前にストレージエディターでカスタムパーティションを作成してください」というリンクテキストをクリックします。</p>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">警告</p>
+              <p>ストレージエディターでカスタムパーティションを作成する際の変更は即座に反映されます。操作ミスによるデータ損失を防ぐため、開始前に必ずデータをバックアップしてください。</p>
+            </div>
+          </div>
+
+          <p>必要に応じてディスク暗号化を設定し、データを最大限に保護できます。</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/ja/encryption.webp" alt="ストレージ設定ページの暗号化オプション。起動時のキーボードレイアウトと暗号化パスワードを設定できます" loading="lazy" />
+            <figcaption>「ストレージ設定」でディスク暗号化を有効化</figcaption>
+          </figure>
+
+          <div class="doc-tip">
+            <span class="doc-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-tip-label">推奨</p>
+              <p>暗号化は TPM2（Trusted Platform Module 2.0）およびセキュアブートと組み合わせて使用することをおすすめします。安全性を保ちながら、起動のたびにパスワードを入力する手間も省けます（別途設定が必要です）。</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">警告</p>
+              <p>インストール完了後、暗号化前に設定したキーボードレイアウトは変更できなくなります。</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">警告</p>
+              <p>暗号化のパスワードを忘れた場合、または暗号化パーティションを完全に無効にしたい場合は、暗号化パーティションを削除して Evernight Vista を再インストールするしかありません。これにより、削除する暗号化パーティション上のすべてのデータが失われます。</p>
+            </div>
+          </div>
+
+          <div class="doc-warn">
+            <span class="doc-warn-icon"><i class="fas fa-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="doc-warn-label">注意</p>
+              <p>「ディスク全体を使用」を選択した場合は、暗号化に専用の boot パーティションが必要なため、ディスク暗号化を設定できません。</p>
+            </div>
+          </div>
+
+          <p>最後に、インストールの概要を確認します。</p>
+
+          <figure class="doc-figure">
+            <img src="assets/install/ja/summary.webp" alt="確認してインストールページ。OS、言語、ホスト名、インストールの種類、ストレージの概要が表示されています" loading="lazy" />
+            <figcaption>「確認してインストール」ページのインストール概要</figcaption>
+          </figure>
+
+          <p>概要ページではホスト名を設定できます。既存のパーティションが変更される場合は、どのパーティションがどう変わるか、どの OS が削除されるかが明示されます。問題がなければ、「選択したディスク上の既存のデータがすべて削除されることを理解しました」にチェックを入れ、「データを削除してインストールを開始」をクリックします。</p>
+
+          <p>インストールが完了したら再起動します。Evernight Vista で起動すると Evernight Vista OOBE ページが表示されるので、画面の指示に従って言語、キーボードレイアウト、外観、ユーザーなどの設定を完了してください。新しいアカウントでログインすると、Plasma ウェルカムセンターが Evernight Vista の使い始めを案内します。</p>
+
+          <h3 id="install-faq"><span class="h-num">4.3</span> トラブルシューティング</h3>
+
+          <div class="doc-qa">
+            <p class="doc-qa-q">bad shim エラーが表示された場合はどうすればよいですか？</p>
+            <p>このエラーは、UEFI ファームウェアでセキュアブートが有効になっており、Evernight Vista のカーネルが MOK に登録されていないために発生します。解決するには、LiveCD の GRUB2 最初の画面で「Troubleshooting」→「Register MOK Cert」を選択し、10 秒以内に任意のキーを押して、「Enroll key from disk」→「ANACONDA」→「EFI」→「BOOT」→「miryugaming.cer」の順に選択し、「Continue」→「Yes」→「Reboot」を選びます。一度登録すれば、以後 Evernight Vista のカーネルを MOK に再登録する必要はありません。</p>
+          </div>
+
+          <div class="doc-qa">
+            <p class="doc-qa-q">インストールが 95% 付近で error 23 として失敗します</p>
+            <p>ISO ファイルが破損している可能性があります。イメージファイルをコピーした後に sha256 を検証することをおすすめします。</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>コミュニティ</h3>
+          <ul>
+            <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=xxx" target="_blank" rel="noopener"><i class="fab fa-qq" aria-hidden="true"></i> QQグループ (942117790)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>その他</h3>
+          <ul>
+            <li><a href="https://github.com/evernightvista" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://distrowatch.com/table.php?distribution=evernight" target="_blank" rel="noopener"><i class="fas fa-heart" aria-hidden="true"></i> DistroWatchで支援する</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="../system-logo-white.webp" alt="Evernight Vista" />
+          <span>Evernight Vista</span>
+        </div>
+        <p class="footer-copy">© 2027 Evernight Vista Team. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="トップへ戻る">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../assets/site.js?v=8"></script>
+  <script>
+    /* サイドバー目次の現在位置をハイライト */
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.doc-nav a[href^="#"]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+
+      var map = {};
+      links.forEach(function (a) {
+        map[a.getAttribute('href').slice(1)] = a;
+      });
+
+      var targets = Object.keys(map)
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      var visible = {};
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            visible[entry.target.id] = entry.isIntersecting;
+          });
+
+          var current = targets.filter(function (t) { return visible[t.id]; })[0];
+          if (!current) return;
+
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          map[current.id].classList.add('is-active');
+        },
+        { rootMargin: '-84px 0px -62% 0px', threshold: 0 }
+      );
+
+      targets.forEach(function (t) { observer.observe(t); });
+    })();
+  </script>
+</body>
+</html>

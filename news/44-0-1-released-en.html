@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista 44.0.1 Update Log</title>
+  <meta name="description" content="Evernight Vista 44.0.1 released: WSL support, controller and keyboard fixes, the Darkly appearance engine and the Linyaps Store Community Edition." />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/webp" href="../system-logo-white.webp" />
+  <link rel="stylesheet" href="assets/site.css?v=10" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="../system-logo-white.webp" alt="Evernight Vista Logo" />
+        <span class="brand-name">Evernight Vista</span>
+        <span class="brand-tag">44.0.1</span>
+      </a>
+      <div class="header-actions">
+        <a class="pill" href="44-0-1-released-zh-cn.html" data-set-lang="zh">中文</a>
+        <a class="pill is-active" href="44-0-1-released-en.html" data-set-lang="en">EN</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" /></svg>
+        </button>
+        <a class="pill" href="index.html">← Back to list</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="release">
+    <div class="wrap">
+      <div class="release-layout">
+
+        <article class="article">
+          <h1>Evernight Vista 44.0.1 Released: Enhance your experience!</h1>
+
+          <h2>Release Date</h2>
+          <p>July 29th, 2026</p>
+
+          <h2>Introduction</h2>
+          <p>Evernight Vista is based on the Fedora distribution and is a Fedora-based distribution that allows beginner users to get started easily with zero barriers. It is committed to providing a smooth and fast user experience. This is the summer update summary, bringing hardware support, new features, and bug fixes.</p>
+
+          <h2>WSL Platform</h2>
+          <p>Supports using Evernight Vista on Windows 10 version 2004 or later and Windows 11 operating systems (requires Windows Subsystem for Linux to be installed, and it must be WSL2)</p>
+          <img class="shot" loading="lazy" src="44.0.1/WSL.webp" alt="WSL" />
+
+          <h2>Hardware Support</h2>
+          <p><strong>Joystick:</strong> Now supports the Beitong Kunpeng 70 NTE Edition Controller (BTP-KP70C), thanks to VegetablCat on GitHub for providing the patch source code</p>
+          <img class="shot" loading="lazy" src="44.0.1/joysticksupport.webp" alt="Joystick Support" />
+          <p><strong>Keyboard:</strong> Fixed the issue where the keyboard of Xiaomi Book Pro 14 2026 model does not work without adding any kernel parameters</p>
+
+          <h2>New UI &amp; New Features</h2>
+          <p>By default, use the Darkly appearance engine, making the interface of konsole and dolphin file manager blur and transparent by default</p>
+          <img class="shot" loading="lazy" src="44.0.1/newui.webp" alt="New UI" />
+
+          <p>Taskbar floating returns and taskbar style updated</p>
+          <p>GRUB2 Boot Interface Update</p>
+          <img class="shot" loading="lazy" src="44.0.1/grubui.webp" alt="GRUB UI" />
+
+          <p>The input method skin is designed using SVG, compatible with high resolution and HIDPI technology</p>
+          <img class="shot" loading="lazy" src="44.0.1/light-input.webp" alt="Light Input" />
+          <img class="shot" loading="lazy" src="44.0.1/dark-input.webp" alt="Dark Input" />
+
+          <p>Add One key Install Practical tool</p>
+          <img class="shot" loading="lazy" src="44.0.1/tools.webp" alt="One key Install" />
+
+          <p>The Linyaps App Store has officially upgraded to the community version, supporting multiple languages</p>
+          <img class="shot" loading="lazy" src="44.0.1/linyaps.webp" alt="Linyaps Store" />
+
+          <p>Added DNF5 graphical installation, allowing easy one-click installation, updating, and removal of RPM packages</p>
+          <img class="shot" loading="lazy" src="44.0.1/dnf5gui.webp" alt="DNF5 GUI" />
+
+          <p>System accent color update</p>
+          <img class="shot" loading="lazy" src="44.0.1/Color.webp" alt="Accent Color" />
+
+          <p>Added practical CLI commands, such as the one-click update command 'update', so there is no need to enter the complex dnf5 command line anymore.</p>
+          <p>Added terminal font symbol support for certain distributions.</p>
+          <p>Significant improvements to boot animation and cursor.</p>
+          <p>The Klassy settings entry is restored and the UI has been translated.</p>
+
+          <h2>Features Enhanced &amp; BUG Fixes</h2>
+          <ul>
+            <li>Fsearch updated to version 0.3 stable; the home and mnt directories are automatically indexed on first launch.</li>
+            <li>Linyaps Store does not require password verification when installing, uninstalling, and updating Linyaps software.</li>
+            <li>Fixed the issue during the OOBE stage where a laptop could not continue setting up the operating system after being closed and then awakened.</li>
+            <li>Fixed the inconsistency between Dolphin in the root environment and the default Evernight Vista appearance.</li>
+            <li>Removed the scx-sched component due to performance issues with scx-sched.</li>
+            <li>Secure boot policy updated.</li>
+            <li>By default, use mksquashfs to package installation files.</li>
+          </ul>
+
+          <div class="page-foot">
+            <span>Evernight Vista · 44.0.1 Update Log</span>
+            <div class="lang-links">
+              <a href="44-0-1-released-zh-cn.html">中文</a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="toc" aria-label="Table of contents">
+          <button class="toc-toggle" type="button" aria-expanded="false">
+            <span>Contents</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+          </button>
+          <p class="toc-title">Contents</p>
+          <div class="toc-body">
+            <ul class="toc-list"></ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/site.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evernight Vista · 更新日志</title>
+  <meta name="description" content="Evernight Vista 更新日志：查看各版本的系统更新、新功能与修复内容。" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <link rel="icon" type="image/webp" href="../system-logo-white.webp" />
+  <link rel="stylesheet" href="assets/site.css?v=10" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img src="../system-logo-white.webp" alt="Evernight Vista Logo" />
+        <span class="brand-name">Evernight Vista</span>
+        <span class="brand-tag" data-i18n="tag">更新日志</span>
+      </a>
+      <div class="header-actions">
+        <button class="pill lang-btn" type="button" data-lang="zh">中文</button>
+        <button class="pill lang-btn" type="button" data-lang="en">EN</button>
+        <button class="pill lang-btn" type="button" data-lang="ja">日本語</button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <h1 data-i18n="title">Evernight Vista 更新日志</h1>
+        <p data-i18n="subtitle">选择版本以查看详细的更新内容</p>
+      </section>
+
+      <div class="ver-list">
+        <a class="ver-card" href="evernight-vista-45-0-released.html"
+           data-zh="evernight-vista-45-0-released.html"
+           data-en="evernight-vista-45-0-released-en.html"
+           data-ja="evernight-vista-45-0-released-ja.html">
+          <div>
+            <div class="ver-line">
+              <span class="ver-num">45.0</span>
+              <span class="badge" data-i18n="latest">最新</span>
+            </div>
+            <p class="ver-desc" data-i18n="desc45">Anaconda WebUI · Miryu 应用套件 · 毛玻璃外观</p>
+          </div>
+          <span class="ver-arrow">
+            <svg viewBox="0 0 24 24"><polyline points="7 4 16 12 7 20" /></svg>
+          </span>
+        </a>
+
+        <a class="ver-card" href="44-0-1-released-zh-cn.html"
+           data-zh="44-0-1-released-zh-cn.html"
+           data-en="44-0-1-released-en.html"
+           data-ja="44-0-1-released-en.html">
+          <div>
+            <div class="ver-line">
+              <span class="ver-num">44.0.1</span>
+            </div>
+            <p class="ver-desc" data-i18n="desc441">WSL 支持 · Darkly 外观引擎 · 玲珑商店社区版</p>
+          </div>
+          <span class="ver-arrow">
+            <svg viewBox="0 0 24 24"><polyline points="7 4 16 12 7 20" /></svg>
+          </span>
+        </a>
+      </div>
+
+      <p class="index-foot" data-i18n="foot">Evernight Vista · 更新日志</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var translations = {
+        zh: {
+          tag: '更新日志',
+          title: 'Evernight Vista 更新日志',
+          subtitle: '选择版本以查看详细的更新内容',
+          latest: '最新',
+          desc45: 'Anaconda WebUI · Miryu 应用套件 · 毛玻璃外观',
+          desc441: 'WSL 支持 · Darkly 外观引擎 · 玲珑商店社区版',
+          foot: 'Evernight Vista · 更新日志'
+        },
+        en: {
+          tag: 'Update Log',
+          title: 'Evernight Vista Update Log',
+          subtitle: 'Select a version to view its release notes',
+          latest: 'Latest',
+          desc45: 'Anaconda WebUI · Miryu app suite · Frosted glass',
+          desc441: 'WSL support · Darkly engine · Linyaps Store',
+          foot: 'Evernight Vista · Update Log'
+        },
+        ja: {
+          tag: 'アップデートログ',
+          title: 'Evernight Vista アップデートログ',
+          subtitle: 'バージョンを選択して詳細な更新内容をご確認ください',
+          latest: '最新',
+          desc45: 'Anaconda WebUI · Miryu アプリスイート · すりガラス',
+          desc441: 'WSL 対応 · Darkly エンジン · 如意玲瓏ストア',
+          foot: 'Evernight Vista · アップデートログ'
+        }
+      };
+
+      var i18nEls = document.querySelectorAll('[data-i18n]');
+      var langButtons = document.querySelectorAll('.lang-btn');
+      var cards = document.querySelectorAll('.ver-card');
+
+      /* 站内跳转会带上 lang 参数；只有直接访问网址时才按系统语言检测 */
+      function getUrlLang() {
+        try {
+          var lang = new URLSearchParams(window.location.search).get('lang');
+          return lang && translations[lang] ? lang : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getInitialLang() {
+        var urlLang = getUrlLang();
+        if (urlLang) return urlLang;
+
+        var browserLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (!browserLang) return 'zh';
+        if (browserLang.indexOf('ja') === 0) return 'ja';
+        if (browserLang.indexOf('zh') === 0) return 'zh';
+        return 'en';
+      }
+
+      function applyLanguage(lang) {
+        i18nEls.forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (key && translations[lang][key]) el.textContent = translations[lang][key];
+        });
+
+        cards.forEach(function (card) {
+          var target = card.getAttribute('data-' + lang) || card.getAttribute('data-zh');
+          if (target) card.href = target + '?lang=' + lang;
+        });
+
+        langButtons.forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.documentElement.setAttribute('lang', lang);
+
+        var brand = document.querySelector('.brand');
+        if (brand) brand.setAttribute('href', '../index.html?lang=' + lang);
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-lang');
+          try { localStorage.setItem('ev-lang-manual', lang); } catch (e) {}
+          applyLanguage(lang);
+        });
+      });
+
+      applyLanguage(getInitialLang());
+    })();
+  </script>
+  <script src="assets/site.js?v=7"></script>
+</body>
+</html>
