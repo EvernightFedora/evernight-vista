@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>捐赠 · Evernight Vista</title>
+  <meta name="description" content="支持 Evernight Vista：你的捐赠将用于适配新硬件、维持日常运营与 AI 开销。" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ev-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode);
+    })();
+  </script>
+  <script>
+    (function () {
+      /* 仅在直接访问网址时按系统语言检测；站内跳转（带 lang 参数或同站来源）不强制跳转 */
+      try {
+        if (new URLSearchParams(window.location.search).has('lang')) return;
+      } catch (e) {}
+      if (document.referrer) {
+        try {
+          if (new URL(document.referrer).origin === window.location.origin) return;
+        } catch (e) {}
+      }
+      var sysLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (sysLang.indexOf('ja') === 0) {
+        window.location.replace('donate-ja.html');
+      } else if (sysLang && sysLang.indexOf('zh') !== 0) {
+        window.location.replace('donate-en.html');
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="system-logo-white.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/site.css?v=9" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html">
+        <img class="theme-img-light" src="fedora_whitelogo_med-light.png" alt="Evernight Vista" />
+        <img class="theme-img-dark" src="fedora_whitelogo_med.png" alt="Evernight Vista" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="index.html#download">下载</a>
+        <a href="index.html#support">支持</a>
+        <a href="news/index.html">新闻</a>
+        <a href="docs/index.html">文档</a>
+        <a href="donate.html" class="is-active">捐赠</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-trigger" type="button" data-lang-toggle aria-label="切换语言" aria-expanded="false">
+            <i class="fas fa-language" aria-hidden="true"></i>
+            <span>简体中文</span>
+            <i class="fas fa-caret-down lang-caret" aria-hidden="true"></i>
+          </button>
+          <div class="lang-menu" data-lang-menu>
+            <a class="lang-option is-active" href="donate.html" data-set-lang="zh">简体中文 <i class="fas fa-check" aria-hidden="true"></i></a>
+            <a class="lang-option" href="donate-en.html" data-set-lang="en">English</a>
+            <a class="lang-option" href="donate-ja.html" data-set-lang="ja">日本語</a>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题" aria-pressed="false">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
+          <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="mobile-nav" id="mobile-nav" data-mobile-nav>
+        <a href="index.html">首页</a>
+        <a href="index.html#download">下载</a>
+        <a href="index.html#support">支持</a>
+        <a href="news/index.html">新闻</a>
+        <a href="docs/index.html">文档</a>
+        <a href="donate.html" class="is-active">捐赠</a>
+        <div class="mobile-lang">
+          <a class="is-active" href="donate.html" data-set-lang="zh">简体中文 <i class="fas fa-check" aria-hidden="true"></i></a>
+          <a href="donate-en.html" data-set-lang="en">English</a>
+          <a href="donate-ja.html" data-set-lang="ja">日本語</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>捐赠</h2>
+          <p class="donate-intro">感谢你支持Evernight Vista，你的支持可以使我们存续下去，让每个全球用户都能用上易用、轻松上手的Fedora系发行版，你可以通过微信或支付宝提供捐款支持，这有助于让我们第一时间购买新硬件以适配Evernight Vista、维持日常以及AI开销等方面。</p>
+        </div>
+        <div class="donate-grid">
+          <figure class="donate-card">
+            <div class="donate-qr donate-qr-wechat" role="img" aria-label="微信收款二维码"></div>
+            <figcaption>微信支付</figcaption>
+          </figure>
+          <figure class="donate-card">
+            <div class="donate-qr donate-qr-alipay" role="img" aria-label="支付宝收款二维码"></div>
+            <figcaption>支付宝</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>社区</h3>
+          <ul>
+            <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=xxx" target="_blank" rel="noopener"><i class="fab fa-qq" aria-hidden="true"></i> QQ群(942117790)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>更多</h3>
+          <ul>
+            <li><a href="https://github.com/evernightvista" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://distrowatch.com/table.php?distribution=evernight" target="_blank" rel="noopener"><i class="fas fa-heart" aria-hidden="true"></i> 在Distrowatch支持我们</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="system-logo-white.png" alt="Evernight Vista" />
+          <span>Evernight Vista</span>
+        </div>
+        <p class="footer-copy">© 2027 Evernight Vista Team 保留所有权利</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="assets/site.js?v=8"></script>
+</body>
+</html>
