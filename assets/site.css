@@ -883,11 +883,11 @@ a {
 }
 
 .donate-qr-wechat {
-  background-image: url("../donate-wechat-qr.png");
+  background-image: url("../donate-wechat-qr.webp");
 }
 
 .donate-qr-alipay {
-  background-image: url("../donate-alipay-qr.png");
+  background-image: url("../donate-alipay-qr.webp");
 }
 
 .donate-card figcaption {
